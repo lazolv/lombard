@@ -1,7 +1,7 @@
 extends Node
 
 const MAX_ITEMS := 6
-const DAY_LENGTH := 120.0
+const DAY_LENGTH := 30.0
 const RATE_1_DAY := 1.18
 const RATE_3_DAYS := 1.42
 
@@ -35,7 +35,7 @@ var coords: Transform3D
 var current_client: Node3D = null
 
 signal money_changed(new_amount: int)
-signal request(new_amount: float)
+signal request(new_amount: float, date1:bool, date2: bool)
 signal client_offer(value: int)
 signal offer_accepted(name: String, value: int, date: int, item: String)
 signal law_started(law: Dictionary)
@@ -101,7 +101,7 @@ func offer(value: int, date1: bool, date2: bool) -> void:
 		show_popup("Склад полон: максимум %d предметов" % MAX_ITEMS, Color.ORANGE_RED, 1.5)
 		return
 	offered = value
-	request.emit(value)
+	request.emit(value, date1, date2)
 
 
 func _on_new_offer(value: int) -> void:
