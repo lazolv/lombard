@@ -5,6 +5,7 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_wjq4c"]
 
 [node name="Client" type="Node3D" unique_id=961563518]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 script = ExtResource("1_5f806")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1541691677]

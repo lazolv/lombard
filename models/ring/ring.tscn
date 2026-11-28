@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://yd7n5ar6i0kk"]
+
+[ext_resource type="PackedScene" uid="uid://b41jd8cligfqs" path="res://models/ring.gltf" id="1_so8lu"]
+
+[node name="ring" unique_id=411877411 instance=ExtResource("1_so8lu")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="tube" parent="ring" parent_id_path=PackedInt32Array(577660312) index="0" unique_id=1850137928]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.009850055, 0)
+
+[node name="octahedron" parent="ring" parent_id_path=PackedInt32Array(577660312) index="1" unique_id=404690089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18389994, 0)

@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://d0bw5tb0mncin" path="res://scripts/camera.gd" id="9_eb6dy"]
 [ext_resource type="Script" uid="uid://cnkyopj206hg5" path="res://scripts/money_label.gd" id="10_choun"]
 [ext_resource type="Script" uid="uid://b2xwr0ys6akxy" path="res://scripts/client_spawn_point.gd" id="10_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://lca7l8rvollx" path="res://Ui/control_panel.tscn" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://cidec7xlw2tt3" path="res://Ui/customers_list.tscn" id="13_trceg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
 albedo_color = Color(0.21960784, 0.12941177, 0.09019608, 1)
@@ -46,18 +48,17 @@ uv1_triplanar = true
 [node name="Main" type="Node3D" unique_id=130161391]
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=1574574734]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42430294, -0.039621532, 0.33136702)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.42430294, -0.039621532, 0.33136702)
 size = Vector3(7.7994385, 0.5510254, 7.6824036)
 material = SubResource("StandardMaterial3D_272bh")
 
 [node name="BackWall" type="CSGBox3D" parent="." unique_id=1513959720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42430294, 3.16684, -3.278294)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.42430294, 13.331806, -17.506298)
 size = Vector3(7.7994385, 5.8638973, 0.46308136)
 material = SubResource("StandardMaterial3D_choun")
 
 [node name="Counter" type="CSGBox3D" parent="." unique_id=519823737]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42430294, 0.97095287, 0.3361497)
-transparency = 0.7
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.42430294, 4.8252134, 0.3361497)
 size = Vector3(7.7994385, 1.4721229, 1.553082)
 material = SubResource("StandardMaterial3D_h2yge")
 
@@ -65,21 +66,24 @@ material = SubResource("StandardMaterial3D_h2yge")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5026839, -1.4762005)
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=2029715764]
-transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 0)
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 10.506928, -7.557794)
+near = 0.5
 script = ExtResource("9_eb6dy")
 
 [node name="InspectPoint" type="Marker3D" parent="Player/Camera3D" unique_id=1200257752]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.882143e-08, 0, -0.7872251)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 3.9146676e-07, -0.6349392, -2.9240088)
 
-[node name="SpawnPoint" type="Marker3D" parent="Player/Camera3D" unique_id=544244128]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4282642e-07, -0.55421996, -1.6337439)
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=544244128]
+transform = Transform3D(-5, 0, -7.54979e-07, 0, 5, 0, 7.54979e-07, 0, -5, 0, 8.837631, 0.15754342)
 
 [node name="ClientSpawnPoint" type="Marker3D" parent="." unique_id=349168775]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 2.022417, 11.826223)
 script = ExtResource("10_ya4ey")
 
 [node name="Lamp" type="OmniLight3D" parent="." unique_id=276763188]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.065735, 0)
+light_energy = 10.0
+omni_range = 15.430536
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=78829111]
 
@@ -93,4 +97,7 @@ theme_override_font_sizes/font_size = 32
 text = "$123"
 script = ExtResource("10_choun")
 
-[node name="ControlPanel" parent="." unique_id=442514518 instance=ExtResource("12_eb6dy")]
+[node name="ControlPanel" parent="CanvasLayer" unique_id=442514518 instance=ExtResource("12_eb6dy")]
+
+[node name="List" parent="CanvasLayer" unique_id=387411573 instance=ExtResource("13_trceg")]
+visible = false
