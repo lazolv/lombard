@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://7uhegi6iuwcu"]
+
+[ext_resource type="PackedScene" uid="uid://nji86n2hosmv" path="res://models/clock.gltf" id="1_8kwth"]
+
+[node name="blockbench_export" unique_id=1999310668 instance=ExtResource("1_8kwth")]
+
+[node name="cylinder" parent="clock" parent_id_path=PackedInt32Array(625275101) index="0" unique_id=287374874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.020323098, 0)
+
+[node name="mesh" parent="clock" parent_id_path=PackedInt32Array(625275101) index="1" unique_id=1946465878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.020323098, 0.25)
+
+[node name="mesh2" parent="clock" parent_id_path=PackedInt32Array(625275101) index="2" unique_id=949821994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.020323098, -0.6875)
+
+[node name="mesh3" parent="clock" parent_id_path=PackedInt32Array(625275101) index="3" unique_id=763904213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.017176904, -0.2953125)
+
+[node name="mesh4" parent="clock" parent_id_path=PackedInt32Array(625275101) index="4" unique_id=1083464221]
+transform = Transform3D(-0.5, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.5, 0.003221875, 0.046864405, 0.005580625)
+
+[node name="tube" parent="clock" parent_id_path=PackedInt32Array(625275101) index="5" unique_id=641544906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.042176902, 0)
