@@ -67,7 +67,6 @@ var summ = randi_range(500, 100000)
 @onready var item = preload("res://items/collateral_item.tscn")
 @onready var period
 @onready var barged_money
-@onready var chance_of_returning = 100
 
 signal new_offer(amount: int, name: String)
 signal is_accepted(accepted: bool)
@@ -86,11 +85,10 @@ const MIN_RATIO := 0.3
 
 func _on_offer(value: float, date1: bool, date2: bool) -> void:
 	var ratio := value / float(summ)
-	chance_of_returning = clampi(int(100.0 * (1.0 - ratio)), 0, 100)
 	if date1:
 		period = 1
 	if date2:
-		period = 3
+		period = 2
 	if ratio < MIN_RATIO:
 		is_accepted.emit(false)
 	elif ratio >= 1.0 or randf() < ratio * ratio:

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://ci5gujvf1h23t" path="res://clock_fake.gltf" id="1_fake_clock"]
+
+[node name="FakeClock" instance=ExtResource("1_fake_clock")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.020323098, 0)

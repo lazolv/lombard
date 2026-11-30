@@ -16,6 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_jtexr")
 
 [node name="CenterContainer2" type="CenterContainer" parent="." unique_id=1856888929]
@@ -23,6 +24,7 @@ custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 0
 offset_right = 1925.0
 offset_bottom = 1080.0
+mouse_filter = 2
 
 [node name="CenterContainer" type="CenterContainer" parent="CenterContainer2" unique_id=84826251]
 custom_minimum_size = Vector2(800, 1080)

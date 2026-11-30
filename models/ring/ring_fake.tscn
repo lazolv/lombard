@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://ci4omjvjtyd8o" path="res://ring_fake.gltf" id="1_fake_ring"]
+
+[node name="FakeRing" instance=ExtResource("1_fake_ring")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

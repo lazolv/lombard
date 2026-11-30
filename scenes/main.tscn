@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cqow47bch5ocs"]
 
 [ext_resource type="Script" uid="uid://d0bw5tb0mncin" path="res://scripts/camera.gd" id="9_eb6dy"]
+[ext_resource type="Script" path="res://scripts/main_scene.gd" id="21_game_scene"]
 [ext_resource type="Script" uid="uid://cnkyopj206hg5" path="res://scripts/money_label.gd" id="10_choun"]
 [ext_resource type="Script" uid="uid://b2xwr0ys6akxy" path="res://scripts/client_spawn_point.gd" id="10_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://lca7l8rvollx" path="res://ui/control_panel.tscn" id="12_eb6dy"]
@@ -53,6 +54,7 @@ fog_light_color = Color(0.9352781, 0.59081525, 0.39559746, 1)
 fog_density = 0.0002
 
 [node name="Main" type="Node3D" unique_id=130161391]
+script = ExtResource("21_game_scene")
 
 [node name="NotebookDecoration" parent="." unique_id=466168916 instance=ExtResource("16_notebook")]
 transform = Transform3D(2, 0, 0, 0, 1.663, 0, 0, 0, 2, -5.3644767, 51.888153, 3.0310173)
@@ -157,6 +159,8 @@ transform = Transform3D(1, 0, 0, 0, -0.70710355, 0.70711, 0, -0.70711, -0.707103
 light_color = Color(1, 0.82, 0.65, 1)
 light_energy = 1.25
 shadow_enabled = true
+directional_shadow_max_distance = 450.0
+directional_shadow_fade_start = 0.9
 
 [node name="PendantCord" type="CSGCylinder3D" parent="." unique_id=188169945]
 transform = Transform3D(0.08, 0, 0, 0, 1.3281369, 0, 0, 0, 0.08, 0, 60.51442, 6.684234)
@@ -206,7 +210,7 @@ offset_right = 97.0
 offset_bottom = 59.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_font_sizes/font_size = 32
-text = "$123"
+text = "₽123"
 script = ExtResource("10_choun")
 
 [node name="ControlPanel" parent="CanvasLayer" unique_id=442514518 instance=ExtResource("12_eb6dy")]

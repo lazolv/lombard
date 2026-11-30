@@ -1,0 +1,146 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Theme" uid="uid://d0bnwle8ktub" path="res://themes/font_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://ui/main_menu_world.tscn" id="3_world"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_main_menu"]
+bg_color = Color(0.07, 0.06, 0.05, 0.86)
+border_color = Color(0.72, 0.46, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="MainMenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_menu")
+
+[node name="WorldViewportContainer" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="WorldViewport" type="SubViewport" parent="WorldViewportContainer"]
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="MainMenuWorld" parent="WorldViewportContainer/WorldViewport" instance=ExtResource("3_world")]
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035, 0.03, 0.025, 0.24)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -648.0
+offset_right = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(560, 400)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_main_menu")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 36
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="CenterContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+text = "Ломбард \"Золотой ключ\""
+
+[node name="PlayButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Играть"
+
+[node name="RulesButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Правила"
+
+[node name="ExitButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Выход"
+
+[node name="RulesPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_left = 0.37
+anchor_top = 0.07
+anchor_right = 0.97
+anchor_bottom = 0.93
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_main_menu")
+
+[node name="MarginContainer" type="MarginContainer" parent="RulesPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RulesPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="RulesTitle" type="Label" parent="RulesPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Правила ломбарда"
+
+[node name="RulesScroll" type="ScrollContainer" parent="RulesPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RulesText" type="RichTextLabel" parent="RulesPanel/MarginContainer/VBoxContainer/RulesScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+fit_content = true
+scroll_active = false
+theme_override_font_sizes/normal_font_size = 22
+text = "Цель: продержаться пять игровых дней, сохранить капитал и получить прибыль.\n\nКлиенты и займы\nКлиент называет сумму, которую хочет получить. Выберите срок займа и предложите сумму. Предложение ниже 30% от запроса клиент отклонит. В остальных случаях шанс согласия растёт вместе с размером предложения; сумма не ниже запроса гарантирует согласие. После отказа клиент снижает запрос на 20% и может предложить новую сумму.\n\nПри согласии деньги займа сразу списываются, а предмет попадает в витрину ломбарда. Осмотрите предмет щелчком мыши в режиме курсора, чтобы узнать его подлинность, качество и истинную стоимость.\n\nВыкуп и продажа\nПо окончании срока клиент может выкупить свой предмет. Вероятность зависит от отношения выданного займа к истинной стоимости: чем меньше это отношение, тем выше шанс выкупа. При выкупе ломбард получает сумму займа с начисленной ставкой. Базовые коэффициенты: 1 день — 1,18; 2 дня — 1,40. Законы могут менять условия.\n\nЕсли клиент не выкупил предмет, он становится собственностью ломбарда и в конце этого дня продаётся за 80% истинной стоимости. Выручка зачисляется в кассу.\n\nДни и управление\nВ начале нового дня списывается аренда 25 000 ₽. Если денег не хватает, игра заканчивается. Игра также завершается после пятого дня.\nУдерживайте правую кнопку мыши, чтобы осматриваться; отпустите её, чтобы двигать курсор и нажимать интерфейс. Книга истории открывается клавишей R или кнопкой «История»."

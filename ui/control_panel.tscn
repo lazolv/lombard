@@ -11,12 +11,14 @@ content_margin_bottom = 15.0
 bg_color = Color(0.44509697, 0.6733517, 0.32876018, 1)
 
 [node name="ControlPanel" type="Control" unique_id=442514518]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_8kow5")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=581429597]
@@ -25,14 +27,32 @@ layout_mode = 0
 offset_top = 667.0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 80
+theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 850
 theme_override_constants/margin_bottom = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=475713637]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 16
+
+[node name="DemandLabelOffset" type="Control" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DemandLabel" type="Label" parent="MarginContainer/VBoxContainer/DemandLabelOffset"]
+layout_mode = 0
+offset_top = -100.0
+offset_right = 600.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 1, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 35
+text = "Клиент просит: 0 ₽"
 
 [node name="HSlider" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=913824295]
 custom_minimum_size = Vector2(0, 60)
@@ -44,10 +64,12 @@ layout_mode = 0
 offset_top = -76.0
 offset_right = 477.0
 offset_bottom = -7.0
+mouse_filter = 2
 theme_override_constants/separation = 50
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HSlider/HBoxContainer" unique_id=2069643636]
 layout_mode = 2
+mouse_filter = 2
 text = "Сумма ссуды"
 
 [node name="Label2" type="LineEdit" parent="MarginContainer/VBoxContainer/HSlider/HBoxContainer" unique_id=532689445]
@@ -58,10 +80,12 @@ alignment = 1
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1626887032]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 16
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=376899867]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("1_f8y5r")
 text = "Срок: "
 
@@ -75,10 +99,11 @@ text = "1 день +18%"
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "2 дня +42%"
+text = "2 дня +40%"
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=642568425]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 16
 
 [node name="Button" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1461456012]
@@ -97,13 +122,67 @@ text = "Отказать"
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 604.0
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="CenterContainer" unique_id=827886424]
 visible = false
 layout_mode = 2
+mouse_filter = 2
 theme_override_font_sizes/font_size = 80
 theme_override_styles/normal = SubResource("StyleBoxFlat_eb6dy")
 text = "Может за "
+
+[node name="HistoryButton" type="Button" parent="."]
+custom_minimum_size = Vector2(216, 64)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -88.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+z_index = 10
+theme_override_font_sizes/font_size = 24
+text = "История"
+tooltip_text = "Открыть книгу истории (R)"
+
+[node name="PauseButton" type="Button" parent="."]
+custom_minimum_size = Vector2(216, 64)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -164.0
+offset_right = -24.0
+offset_bottom = -100.0
+grow_horizontal = 0
+grow_vertical = 0
+z_index = 10
+theme_override_font_sizes/font_size = 24
+text = "Пауза"
+
+[node name="MenuButton" type="Button" parent="."]
+custom_minimum_size = Vector2(216, 64)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -240.0
+offset_right = -24.0
+offset_bottom = -176.0
+grow_horizontal = 0
+grow_vertical = 0
+z_index = 10
+theme_override_font_sizes/font_size = 24
+text = "В меню"
 
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/HSlider" to="." method="_on_h_slider_value_changed"]
 [connection signal="text_submitted" from="MarginContainer/VBoxContainer/HSlider/HBoxContainer/Label2" to="." method="_on_label_2_text_submitted"]
