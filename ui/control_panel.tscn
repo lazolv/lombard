@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://lca7l8rvollx"]
 
-[ext_resource type="Script" uid="uid://d0joq17yqqpre" path="res://Ui/scripts/control_panel.gd" id="1_8kow5"]
+[ext_resource type="Script" uid="uid://d0joq17yqqpre" path="res://ui/scripts/control_panel.gd" id="1_8kow5"]
 [ext_resource type="Theme" uid="uid://d0bnwle8ktub" path="res://themes/font_theme.tres" id="1_f8y5r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eb6dy"]

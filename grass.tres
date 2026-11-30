@@ -1,0 +1,45 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://vs6qgcjcxb2l"]
+
+[ext_resource type="Texture2D" uid="uid://cuq3tfxwr8ubx" path="res://models/street_0.png" id="1_0ifrx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ek8i"]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_0ifrx")
+texture_filter = 0
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_6mmx7"]
+_surfaces = [{
+"aabb": AABB(-10.65, 0, -3.05625, 15.71875, 0.0625, 13.356251),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAwAAAAIAAAAEAAEAAQAFAAMABAAFAAEAAwAGAAAABgAEAAAABQAGAAMABgAHAAQABAAHAAUABQAHAAYA"),
+"name": "material_0",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAD//wAA//8AAP///////wAAAAD/////AAD//wAAAAAAAAAAAAD//wAAAAD//wAAAAAAAAAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "blockbench_export_mesh"
+_surfaces = [{
+"aabb": AABB(-10.65, 0, -3.05625, 15.71875, 0.0625, 13.356251),
+"attribute_data": PackedByteArray("f+n/AX9+fwJ/fv8Bf+l/An/pfwN/fv8Cf+n/An9+fwMAAP9q/30AAP99/2oAAAAA/31/1gAAf2v/fX9rAAB/1n/8fwB/fgAAf/wAAH9+fwB//P8Af35/AX9+/wB//H8B"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_6ek8i"),
+"name": "material_0",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAA/7///wAA////v/////////+///8AAAAA/78AAAAA////vwAA//8AAP+/AAD//////78AAAAAAAD/vwAA//////+//////wAA/7//////////vwAA//8AAP+///8AAAAA/78AAAAA////v///AAD///+/AAAAAAAA/7///wAA//8AgAAA/////wCA////////AIAAAAAA//8AgAAA//8AAP////8AAAAA////////AAD//wAAAAAAAP///38AAP9/AAD/fwAA/38AAP9/////f////3////9///////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f/9/////f////3////9/////f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_6mmx7")

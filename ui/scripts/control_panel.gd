@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 	if fade_time > 0.0:
 		fade_time -= delta
 		if fade_time < 0.5:
-			offer_label.modulate.a = max(fade_time / 0.5, 0.0)   # плавное затухание
+			offer_label.modulate.a = max(fade_time / 0.5, 0.0) # плавное затухание
 
 func _on_h_slider_value_changed(value: float) -> void:
 	money_label.text = str(money_slider.value) + " ₽"
@@ -69,7 +69,7 @@ func _on_no_button_pressed() -> void:
 	offer_label.visible = true
 	offer_label.add_theme_stylebox_override("normal", style)
 	fade_time = 1.5
-	Game.dismiss_client()
+	Game.dismiss_client(false)
 
 func _on_label_2_text_submitted(new_text: String) -> void:
 	money_label.text = new_text + ' ₽'

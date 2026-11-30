@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://7uhegi6iuwcu"]
 
-[ext_resource type="PackedScene" uid="uid://nji86n2hosmv" path="res://models/clock.gltf" id="1_8kwth"]
+[ext_resource type="PackedScene" uid="uid://bjmgxbqvfrimu" path="res://clock.gltf" id="1_8kwth"]
 
 [node name="blockbench_export" unique_id=1999310668 instance=ExtResource("1_8kwth")]
 
