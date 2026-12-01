@@ -4,10 +4,10 @@ const DAY_LENGTH := 60.0
 const MAX_DAYS := 5
 const STARTING_MONEY := 100000
 const DAILY_RENT := 25000
+const DAY_NIGHT_UPDATE_INTERVAL := 0.1
 const RATE_1_DAY := 1.18
 const RATE_2_DAYS := 1.40
 const GAME_OVER_SCENE: PackedScene = preload("res://ui/game_over.tscn")
-const HARDWARE_RAYTRACING := preload("res://addons/hardware_raytracing/raytracing_compositor_effect.gd")
 const ACCEPT_SOUND: AudioStream = preload("res://accept.mp3")
 const DENY_SOUND: AudioStream = preload("res://deny.mp3")
 const CLIENT_ARRIVE_SOUND: AudioStream = preload("res://client-arrive.mp3")
@@ -60,7 +60,6 @@ var clock_label: Label
 var sunlight: DirectionalLight3D
 var environment: Environment
 var sky_material: ProceduralSkyMaterial
-var hardware_raytracing
 var accept_player: AudioStreamPlayer
 var deny_player: AudioStreamPlayer
 var client_arrive_player: AudioStreamPlayer
@@ -87,6 +86,7 @@ var offered = 0
 
 var current_day := 1
 var day_timer := 0.0
+var _day_night_update_timer := 0.0
 var day_running := false
 var active_laws: Array = []
 var last_law := ""
@@ -120,10 +120,13 @@ func _process(delta: float) -> void:
 	if not day_running or get_tree().paused:
 		return
 	day_timer += delta
+	_day_night_update_timer += delta
 	_update_clock_label()
-	_update_day_night_cycle()
-	if hardware_raytracing != null:
-		hardware_raytracing.sync_scene(get_tree().current_scene)
+	if _day_night_update_timer >= DAY_NIGHT_UPDATE_INTERVAL:
+		_day_night_update_timer = fposmod(
+			_day_night_update_timer, DAY_NIGHT_UPDATE_INTERVAL
+		)
+		_update_day_night_cycle()
 	if day_timer >= DAY_LENGTH:
 		end_day()
 
@@ -149,13 +152,6 @@ func start_game_scene(main_scene: Node) -> void:
 	deal_ui.offer.connect(offer)
 	spawn_client()
 
-	hardware_raytracing = HARDWARE_RAYTRACING.new()
-	if hardware_raytracing.initialize(camera, main_scene):
-		hardware_raytracing.configure(true, true, 0)
-		_update_rt_lighting()
-	elif DisplayServer.get_name() != "headless":
-		push_warning("Hardware ray tracing unavailable; standard Forward+ rendering remains active.")
-
 	day_running = true
 	_update_clock_label()
 	_update_day_night_cycle()
@@ -164,9 +160,6 @@ func start_game_scene(main_scene: Node) -> void:
 
 func _release_game_scene() -> void:
 	day_running = false
-	if hardware_raytracing != null:
-		hardware_raytracing.close(camera)
-	hardware_raytracing = null
 	_active_game_scene = null
 	camera = null
 	spawn = null
@@ -210,11 +203,7 @@ func _reset_run_state() -> void:
 	current_client = null
 	item = null
 	coords = Transform3D.IDENTITY
-
-
-func _exit_tree() -> void:
-	if hardware_raytracing != null:
-		hardware_raytracing.close(camera)
+	_day_night_update_timer = 0.0
 
 
 func _input(event: InputEvent) -> void:
@@ -377,6 +366,7 @@ func end_day() -> void:
 	current_day = next_day
 	money -= DAILY_RENT
 	day_timer = 0.0
+	_day_night_update_timer = 0.0
 	_update_clock_label()
 	_update_day_night_cycle()
 	show_popup(
@@ -441,24 +431,6 @@ func _update_day_night_cycle() -> void:
 	environment.fog_light_color = SKY_NIGHT_HORIZON.lerp(
 		SKY_DAY_HORIZON, daylight
 	).lerp(SKY_TWILIGHT, twilight)
-	_update_rt_lighting()
-
-
-func _update_rt_lighting() -> void:
-	if hardware_raytracing == null or not hardware_raytracing.active:
-		return
-
-	hardware_raytracing.set_lighting(
-		sunlight.global_transform.basis.z,
-		sunlight.light_color,
-		sunlight.light_energy,
-		clampf(sunlight.light_energy / 1.25, 0.0, 1.0),
-		sky_material.sky_top_color,
-		sky_material.sky_horizon_color,
-		sky_material.ground_horizon_color,
-		environment.ambient_light_energy,
-		0.0
-	)
 
 
 func inspect_current_item() -> void:

@@ -151,7 +151,7 @@ script = ExtResource("10_ya4ey")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60.597717, 0)
 light_color = Color(1, 0.72, 0.46, 1)
 light_energy = 5.0
-shadow_enabled = true
+shadow_enabled = false
 omni_range = 35.0
 
 [node name="WarmSunlight" type="DirectionalLight3D" parent="." unique_id=1634957907]
@@ -159,7 +159,7 @@ transform = Transform3D(1, 0, 0, 0, -0.70710355, 0.70711, 0, -0.70711, -0.707103
 light_color = Color(1, 0.82, 0.65, 1)
 light_energy = 1.25
 shadow_enabled = true
-directional_shadow_max_distance = 450.0
+directional_shadow_max_distance = 120.0
 directional_shadow_fade_start = 0.9
 
 [node name="PendantCord" type="CSGCylinder3D" parent="." unique_id=188169945]
@@ -180,7 +180,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 57.19342, -5.384907)
 light_color = Color(1, 0.62, 0.34, 1)
 light_energy = 16.0
 light_indirect_energy = 2.267
-omni_range = 4096.0
+omni_range = 45.0
 omni_attenuation = 1.37
 
 [node name="WarmEnvironment" type="WorldEnvironment" parent="." unique_id=503446659]
